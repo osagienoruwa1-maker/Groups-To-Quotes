@@ -80,6 +80,12 @@
 
     .page-form button { justify-self: start; margin-top: .25rem; }
 
+    .link-help { color: #425572; line-height: 1.55; }
+    .link-help summary { cursor: pointer; font-weight: 650; }
+    .link-help ul { padding-inline-start: 1.25rem; }
+    .link-help li + li { margin-top: .5rem; }
+    .link-help code { overflow-wrap: anywhere; }
+
     .connect {
       display: inline-block;
       max-width: 100%;
@@ -125,6 +131,13 @@
       <label for="facebook-page-link">Facebook Page link</label>
       <input id="facebook-page-link" name="page" type="text" inputmode="url" placeholder="https://www.facebook.com/YourBusiness"
              autocapitalize="none" spellcheck="false" maxlength="400" required>
+      <details class="link-help">
+        <summary>How do I find my Facebook Page link?</summary>
+        <ul>
+          <li><strong>On a computer</strong> — Open your business Page on Facebook and copy the address from your browser’s address bar.</li>
+          <li><strong>On a phone</strong> — Open the Page in the Facebook app, tap <strong>Share</strong> or the three-dot menu, then tap <strong>Copy link</strong>. If the link starts with <code>facebook.com/share/</code>, open it in your browser first and copy the Page address it opens.</li>
+        </ul>
+      </details>
       <button class="connect" type="submit">Submit Page link</button>
     </form>
     <p class="note">Need help? Email <a href="mailto:support@groupstoquotes.com">support@groupstoquotes.com</a>.</p>
