@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect your Facebook Page | Groups To Quotes</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      --brand-navy: #08245c;
+      --brand-blue: #0647d9;
+      --brand-blue-hover: #0639ad;
+      color: var(--brand-navy);
+      background: #f2f4f8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: clamp(1rem, 5vw, 4rem);
+      place-items: center;
+      background: radial-gradient(ellipse at top, #e1eafc, transparent 65%);
+    }
+
+    main {
+      width: min(100%, 40rem);
+      padding: clamp(1.5rem, 6vw, 4rem);
+      border: 1px solid #d3ddec;
+      border-radius: 1.5rem;
+      background: #fff;
+      box-shadow: 0 1.5rem 4rem -2.5rem #30486d;
+    }
+
+    .brand {
+      display: block;
+      width: min(100%, 20rem);
+      height: auto;
+      margin: 0 0 1.25rem;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 14ch;
+      color: var(--brand-navy);
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 750;
+      line-height: 1.06;
+      letter-spacing: -.045em;
+    }
+
+    .description {
+      margin: 1.25rem 0 2rem;
+      max-width: 40ch;
+      color: #425572;
+      line-height: 1.65;
+    }
+
+    .connect {
+      display: inline-block;
+      max-width: 100%;
+      padding: .875rem 1.25rem;
+      border-radius: .625rem;
+      background: var(--brand-blue);
+      color: #fff;
+      font-weight: 650;
+      line-height: 1.4;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .connect:hover { background: var(--brand-blue-hover); }
+
+    .connect:focus-visible {
+      outline: 3px solid var(--brand-navy);
+      outline-offset: 4px;
+    }
+
+    .note {
+      margin: .875rem 0 0;
+      color: #425572;
+      font-size: .875rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main aria-labelledby="invite-heading">
+    <img class="brand" src="groups-to-quotes-logo.png" alt="Groups To Quotes" width="2172" height="724">
+    <h1 id="invite-heading">Connect your Facebook Page</h1>
+    <p class="description">
+      Give our team access to publish on your behalf. Have someone with full control of your Page complete this step.
+    </p>
+    <a class="connect"
+       href="https://app.clientinvite.com/workspace/runmyads/groupstoquotes"
+       target="_blank" rel="noopener noreferrer" aria-describedby="clientinvite-note">
+      Connect your Facebook Page
+    </a>
+    <p class="note" id="clientinvite-note">Opens ClientInvite in a new tab.</p>
+  </main>
+</body>
+</html>
