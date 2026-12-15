@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Connect your Facebook Page | Groups To Quotes</title>
@@ -59,15 +60,25 @@
       line-height: 1.65;
     }
 
-    .steps {
-      margin: 1.5rem 0 0;
-      padding-inline-start: 1.5rem;
-      line-height: 1.6;
+    .page-form { display: grid; gap: .625rem; }
+
+    .page-form label { font-weight: 650; }
+
+    .page-form input {
+      width: 100%;
+      padding: .75rem;
+      border: 1px solid #a3b6d5;
+      border-radius: .5rem;
+      color: inherit;
+      font: inherit;
     }
 
-    .steps li + li { margin-top: .75rem; }
+    .page-form input:focus-visible {
+      outline: 3px solid var(--brand-navy);
+      outline-offset: 2px;
+    }
 
-
+    .page-form button { justify-self: start; margin-top: .25rem; }
 
     .connect {
       display: inline-block;
@@ -109,17 +120,14 @@
   <main aria-labelledby="invite-heading">
     <img class="brand" src="groups-to-quotes-logo.png" alt="Groups To Quotes" width="2172" height="724">
     <h1 id="invite-heading">Connect your Facebook Page</h1>
-    <p class="description">
-      Give a Groups To Quotes team member Content access so we can publish on your Facebook Page. Someone with full control of the Page can send the invitation.
-    </p>
-    <a class="connect" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Open Facebook</a>
-    <ol class="steps">
-      <li>In Facebook, open your profile menu, choose <strong>See all profiles</strong>, and switch into the Page you want us to manage.</li>
-      <li>Go to <strong>Settings &amp; privacy → Settings → Page setup → Page access</strong>.</li>
-      <li>Under <strong>People with task access</strong>, select <strong>Add New</strong>. Search for the exact Facebook profile name your Groups To Quotes contact gave you, then select that person.</li>
-      <li>Turn on <strong>Content</strong> only and select <strong>Give Access</strong>. Complete Facebook’s confirmation if prompted.</li>
-    </ol>
-    <p class="note">Need the profile name or can’t find it? Email <a href="mailto:support@groupstoquotes.com">support@groupstoquotes.com</a>. Let us know once you’ve sent the invitation so we can accept it.</p>
+    <p class="description">Send us your Facebook Page link so Groups To Quotes can request Content access.</p>
+    <form class="page-form" action="https://facebook-page-onboarding-6892.firm-foundat-3528.chatgpt.site/connect/5mSrhE_gQTgRF3Njwr1xsdNV52tOIys1" method="post">
+      <label for="facebook-page-link">Facebook Page link</label>
+      <input id="facebook-page-link" name="page" type="text" inputmode="url" placeholder="https://www.facebook.com/YourBusiness"
+             autocapitalize="none" spellcheck="false" maxlength="400" required>
+      <button class="connect" type="submit">Submit Page link</button>
+    </form>
+    <p class="note">Need help? Email <a href="mailto:support@groupstoquotes.com">support@groupstoquotes.com</a>.</p>
   </main>
 </body>
 </html>
