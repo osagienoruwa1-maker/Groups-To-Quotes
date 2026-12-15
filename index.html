@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page-search="off">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -59,7 +59,7 @@
       line-height: 1.65;
     }
 
-    .page-link-form {
+    .page-search-form {
       margin: 0 0 1.5rem;
       padding: 1rem;
       border: 1px solid #d3ddec;
@@ -67,13 +67,13 @@
       background: #f2f6ff;
     }
 
-    .page-link-form label {
+    .page-search-form label {
       display: block;
       margin-bottom: .5rem;
       font-weight: 650;
     }
 
-    .page-link-form input {
+    .page-search-form input {
       display: block;
       width: 100%;
       margin-bottom: .875rem;
@@ -102,6 +102,18 @@
 
     .connect:hover { background: var(--brand-blue-hover); }
 
+    .connect:disabled { opacity: .65; cursor: wait; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+    .connect.secondary {
+      background: #fff;
+      color: var(--brand-blue-hover);
+      box-shadow: inset 0 0 0 1px #a3b6d5;
+    }
+
+    .connect.secondary:hover { background: #e9f0ff; }
+
     .connect:focus-visible {
       outline: 3px solid var(--brand-navy);
       outline-offset: 4px;
@@ -118,6 +130,37 @@
       color: var(--brand-blue-hover);
       overflow-wrap: anywhere;
     }
+
+    .search-results {
+      display: grid;
+      gap: .5rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .search-results:empty { margin: 0; }
+
+    .search-results button {
+      width: 100%;
+      padding: .625rem .75rem;
+      border: 1px solid #a3b6d5;
+      border-radius: .5rem;
+      background: #fff;
+      color: var(--brand-navy);
+      cursor: pointer;
+      font: inherit;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    .search-results button:hover { border-color: var(--brand-blue); }
+
+    .search-results span {
+      display: block;
+      margin-top: .15rem;
+      color: #425572;
+      font-size: .875rem;
+    }
   </style>
 </head>
 <body>
@@ -125,47 +168,113 @@
     <img class="brand" src="groups-to-quotes-logo.png" alt="Groups To Quotes" width="2172" height="724">
     <h1 id="invite-heading">Connect your Facebook Page</h1>
     <p class="description">
-      Send us your Facebook Page link. Groups To Quotes will request Content access so we can post on your behalf. Someone with full control of the Page can approve the request in Meta.
+      Tell us your Facebook Page name. Groups To Quotes will request Content access so we can post on your behalf. Someone with full control of the Page can approve the request in Meta.
     </p>
-    <form class="page-link-form" id="page-link-form" hidden>
-      <label for="facebook-page-link">Facebook Page link</label>
-      <input id="facebook-page-link" type="url" placeholder="https://www.facebook.com/your-page"
-             required maxlength="2048" aria-describedby="email-note">
-      <button class="connect" type="submit">Email Page link</button>
-      <p class="note" id="email-note">This opens an email draft with your link. Tap Send in your email app to share it with us.</p>
+    <form class="page-search-form" id="page-search-form" hidden>
+      <label for="facebook-page-name">Facebook Page name</label>
+      <input id="facebook-page-name" type="search" placeholder="Enter your business or Page name"
+             required minlength="2" maxlength="100" aria-describedby="search-note search-status">
+      <div class="actions">
+        <button class="connect" id="find-page" type="submit" value="search">Search Facebook</button>
+        <button class="connect secondary" id="email-page" type="submit" value="email">Email Page name</button>
+      </div>
+      <p class="note" id="search-note">Search opens Facebook in a new tab. Use the exact Page name when emailing us.</p>
+      <p class="note" id="search-status" role="status"></p>
+      <ul class="search-results" id="search-results" aria-label="Matching Facebook Pages"></ul>
     </form>
-    <p class="note">You can also email your Page link to <a id="support-email" href="mailto:support@groupstoquotes.com">support@groupstoquotes.com</a>.</p>
+    <p class="note">Tap Send in your email app to share your Page name with <a id="support-email" href="mailto:support@groupstoquotes.com">support@groupstoquotes.com</a>.</p>
   </main>
   <script>
-    const pageLinkForm = document.querySelector('#page-link-form');
-    const pageLinkInput = document.querySelector('#facebook-page-link');
+    const searchForm = document.querySelector('#page-search-form');
+    const searchInput = document.querySelector('#facebook-page-name');
+    const searchButton = document.querySelector('#find-page');
+    const emailButton = document.querySelector('#email-page');
+    const searchStatus = document.querySelector('#search-status');
+    const searchResults = document.querySelector('#search-results');
     const supportEmail = document.querySelector('#support-email');
+    const inlineSearch = document.documentElement.dataset.pageSearch === 'on';
+    let selectedPage = null;
 
-    pageLinkInput.addEventListener('input', () => pageLinkInput.setCustomValidity(''));
-    pageLinkForm.addEventListener('submit', (event) => {
+    if (inlineSearch) {
+      searchButton.textContent = 'Find my Page';
+      document.querySelector('#search-note').textContent = 'Select your Page from the results, then email it to us.';
+    }
+
+    searchInput.addEventListener('input', () => {
+      searchInput.setCustomValidity('');
+      selectedPage = null;
+      searchResults.replaceChildren();
+      searchStatus.textContent = '';
+      emailButton.textContent = 'Email Page name';
+    });
+
+    searchForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-
-      let pageUrl;
-      try {
-        pageUrl = new URL(pageLinkInput.value);
-      } catch {
-        pageUrl = null;
-      }
-      const isFacebookPageLink = pageUrl && ['https:', 'http:'].includes(pageUrl.protocol)
-        && (pageUrl.hostname === 'facebook.com' || pageUrl.hostname.endsWith('.facebook.com'))
-        && !pageUrl.username && !pageUrl.password && !pageUrl.port && pageUrl.pathname !== '/';
-
-      if (!isFacebookPageLink) {
-        pageLinkInput.setCustomValidity('Paste the full link to your Facebook Page.');
-        pageLinkInput.reportValidity();
+      const name = searchInput.value.trim();
+      if (name.length < 2) {
+        searchInput.setCustomValidity('Enter the name of your Facebook Page.');
+        searchInput.reportValidity();
         return;
       }
 
-      const subject = encodeURIComponent('Facebook Page onboarding');
-      const body = encodeURIComponent(`Hi Groups To Quotes,\r\n\r\nHere is the Facebook Page I’d like you to manage:\r\n${pageUrl.href}\r\n`);
-      window.location.href = `${supportEmail.href}?subject=${subject}&body=${body}`;
+      if (event.submitter === emailButton) {
+        const details = selectedPage ? `${selectedPage.name}\r\n${selectedPage.url}` : name;
+        const subject = encodeURIComponent('Facebook Page onboarding');
+        const body = encodeURIComponent(`Hi Groups To Quotes,\r\n\r\nHere is the Facebook Page I’d like you to manage:\r\n${details}\r\n`);
+        window.location.href = `${supportEmail.href}?subject=${subject}&body=${body}`;
+        return;
+      }
+
+      const query = encodeURIComponent(name);
+      if (!inlineSearch) {
+        window.open(`https://www.facebook.com/search/pages/?q=${query}`, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      selectedPage = null;
+      emailButton.textContent = 'Email Page name';
+      searchResults.replaceChildren();
+      searchStatus.textContent = 'Searching Facebook…';
+      searchButton.disabled = true;
+
+      try {
+        const response = await fetch(`/api/facebook-pages?q=${query}`);
+        const result = await response.json();
+        if (name !== searchInput.value.trim()) return;
+        if (!response.ok) {
+          searchStatus.textContent = `${result.error} You can still email your Page name.`;
+          return;
+        }
+
+        searchStatus.textContent = result.pages.length
+          ? 'Select your Page below.'
+          : 'No Pages matched. Try another name or email us your Page name.';
+        for (const page of result.pages) {
+          const item = document.createElement('li');
+          const button = document.createElement('button');
+          const detail = document.createElement('span');
+          button.type = 'button';
+          button.textContent = page.name;
+          detail.textContent = page.location ? `${page.location} · ${page.url}` : page.url;
+          button.append(detail);
+          button.addEventListener('click', () => {
+            selectedPage = page;
+            searchStatus.textContent = `Selected ${page.name}.`;
+            emailButton.textContent = 'Email selected Page';
+            emailButton.focus();
+          });
+          item.append(button);
+          searchResults.append(item);
+        }
+      } catch {
+        if (name === searchInput.value.trim()) {
+          searchStatus.textContent = 'Facebook search is unavailable. You can still email your Page name.';
+        }
+      } finally {
+        searchButton.disabled = false;
+      }
     });
-    pageLinkForm.hidden = false;
+    searchForm.hidden = false;
   </script>
 </body>
 </html>
