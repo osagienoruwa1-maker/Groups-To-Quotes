@@ -59,6 +59,49 @@
       line-height: 1.65;
     }
 
+    .recipient {
+      margin: 0 0 1.5rem;
+      padding: 1rem;
+      border: 1px solid #d3ddec;
+      border-radius: .625rem;
+      background: #f2f6ff;
+    }
+
+    .recipient label {
+      display: block;
+      margin-bottom: .5rem;
+      font-weight: 650;
+    }
+
+    .email-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    .email-controls input {
+      flex: 1 1 13rem;
+      min-width: 0;
+      padding: .625rem;
+      border: 1px solid #a3b6d5;
+      border-radius: .5rem;
+      color: inherit;
+      font: inherit;
+    }
+
+    .email-controls button {
+      padding: .625rem .875rem;
+      border: 1px solid var(--brand-blue);
+      border-radius: .5rem;
+      background: #fff;
+      color: var(--brand-blue-hover);
+      cursor: pointer;
+      font: inherit;
+      font-weight: 650;
+    }
+
+    #copy-status:empty { margin: 0; }
+
     .steps {
       margin: 0 0 1.5rem;
       padding-inline-start: 1.4rem;
@@ -102,10 +145,18 @@
     <p class="description">
       Give your Groups To Quotes team member permission to publish on your Facebook Page. Someone with full control of the Page can send the invitation.
     </p>
+    <section class="recipient" id="recipient" hidden>
+      <label for="recipient-email">Facebook email to invite</label>
+      <div class="email-controls">
+        <input id="recipient-email" type="text" value="support@groupstoquotes.com" readonly>
+        <button id="copy-email" type="button">Copy email</button>
+      </div>
+      <p class="note" id="copy-status" role="status"></p>
+    </section>
     <ol class="steps">
       <li>In Facebook, open your profile menu, choose <strong>See all profiles</strong>, and switch into the Page you want us to manage.</li>
       <li>Go to <strong>Settings &amp; privacy → Settings → Page setup → Page access</strong>.</li>
-      <li>Under <strong>People with task access</strong>, select <strong>Add New</strong> and look up the person using the name or email our team provided.</li>
+      <li>Under <strong>People with task access</strong>, select <strong>Add New</strong> and paste the email shown above.</li>
       <li>Turn on <strong>Content</strong> only and choose <strong>Give Access</strong>. Complete Facebook’s confirmation if prompted.</li>
     </ol>
     <a class="connect"
@@ -115,5 +166,26 @@
     </a>
     <p class="note" id="facebook-note">Facebook opens in a new tab. Tell our team when you’ve sent the invitation so we can accept it.</p>
   </main>
+  <script>
+    const recipientEmail = document.querySelector('#recipient-email');
+
+    if (recipientEmail.value) {
+      document.querySelector('#recipient').hidden = false;
+      const copyStatus = document.querySelector('#copy-status');
+
+      document.querySelector('#copy-email').addEventListener('click', async () => {
+        copyStatus.textContent = '';
+
+        try {
+          await navigator.clipboard.writeText(recipientEmail.value);
+          copyStatus.textContent = 'Email copied.';
+        } catch {
+          recipientEmail.focus();
+          recipientEmail.select();
+          copyStatus.textContent = 'Email selected. Use your device’s copy command.';
+        }
+      });
+    }
+  </script>
 </body>
 </html>
