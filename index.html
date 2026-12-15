@@ -60,44 +60,6 @@
       line-height: 1.65;
     }
 
-    .fallback {
-      margin-top: 2rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid #d3ddec;
-    }
-
-    .fallback h2 {
-      margin: 0 0 1rem;
-      font-size: 1.25rem;
-      line-height: 1.3;
-    }
-
-    .page-form { display: grid; gap: .625rem; }
-
-    .page-form label { font-weight: 650; }
-
-    .page-form input {
-      width: 100%;
-      padding: .75rem;
-      border: 1px solid #a3b6d5;
-      border-radius: .5rem;
-      color: inherit;
-      font: inherit;
-    }
-
-    .page-form input:focus-visible {
-      outline: 3px solid var(--brand-navy);
-      outline-offset: 2px;
-    }
-
-    .page-form button { justify-self: start; margin-top: .25rem; }
-
-    .link-help { color: #425572; line-height: 1.55; }
-    .link-help summary { cursor: pointer; font-weight: 650; }
-    .link-help ul { padding-inline-start: 1.25rem; }
-    .link-help li + li { margin-top: .5rem; }
-    .link-help code { overflow-wrap: anywhere; }
-
     .connect {
       display: inline-block;
       max-width: 100%;
@@ -120,18 +82,6 @@
       outline: 3px solid var(--brand-navy);
       outline-offset: 4px;
     }
-
-    .note {
-      margin: .875rem 0 0;
-      color: #425572;
-      font-size: .875rem;
-      line-height: 1.5;
-    }
-
-    .note a {
-      color: var(--brand-blue-hover);
-      overflow-wrap: anywhere;
-    }
   </style>
 </head>
 <body>
@@ -140,23 +90,6 @@
     <h1 id="invite-heading">Connect your Facebook Page</h1>
     <p class="description">Use ClientInvite to connect your Facebook Page with Groups To Quotes.</p>
     <a class="connect" href="https://app.clientinvite.com/workspace/runmyads/groupstoleads">Connect Facebook</a>
-    <section class="fallback" aria-labelledby="submit-page-link">
-      <h2 id="submit-page-link">Submit your Page link instead</h2>
-      <form class="page-form" action="https://facebook-page-onboarding-6892.firm-foundat-3528.chatgpt.site/connect/5mSrhE_gQTgRF3Njwr1xsdNV52tOIys1" method="post">
-        <label for="facebook-page-link">Facebook Page link</label>
-        <input id="facebook-page-link" name="page" type="text" inputmode="url" placeholder="https://www.facebook.com/YourBusiness"
-               autocapitalize="none" spellcheck="false" maxlength="400" required>
-        <details class="link-help">
-          <summary>How do I find my Facebook Page link?</summary>
-          <ul>
-            <li><strong>On a computer</strong> — Open your business Page on Facebook and copy the address from your browser’s address bar.</li>
-            <li><strong>On a phone</strong> — Open the Page in the Facebook app, tap <strong>Share</strong> or the three-dot menu, then tap <strong>Copy link</strong>. If the link starts with <code>facebook.com/share/</code>, open it in your browser first and copy the Page address it opens.</li>
-          </ul>
-        </details>
-        <button class="connect" type="submit">Submit Page link</button>
-      </form>
-    </section>
-    <p class="note">Need help? Email <a href="mailto:support@groupstoquotes.com">support@groupstoquotes.com</a>.</p>
   </main>
 </body>
 </html>
