@@ -54,11 +54,33 @@
     }
 
     .description {
-      margin: 1.25rem 0 2rem;
-      max-width: 40ch;
+      margin: 1.25rem 0 1.5rem;
       color: #425572;
       line-height: 1.65;
     }
+
+    .portfolio {
+      margin: 0 0 1.5rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid #d3ddec;
+      border-radius: .625rem;
+      background: #f2f6ff;
+    }
+
+    .portfolio dt { font-weight: 650; }
+
+    .portfolio dd {
+      margin: .25rem 0 0;
+      overflow-wrap: anywhere;
+    }
+
+    .steps {
+      margin: 0 0 1.5rem;
+      padding-inline-start: 1.4rem;
+      line-height: 1.6;
+    }
+
+    .steps li + li { margin-top: .625rem; }
 
     .connect {
       display: inline-block;
@@ -93,14 +115,23 @@
     <img class="brand" src="groups-to-quotes-logo.png" alt="Groups To Quotes" width="2172" height="724">
     <h1 id="invite-heading">Connect your Facebook Page</h1>
     <p class="description">
-      Give our team access to publish on your behalf. Have someone with full control of your Page complete this step.
+      Give Groups To Quotes permission to publish on your behalf. Have someone with full control of your Meta business portfolio complete this step.
     </p>
+    <dl class="portfolio">
+      <dt>Groups To Quotes Business Portfolio ID</dt>
+      <dd id="portfolio-id">750271973366892</dd>
+    </dl>
+    <ol class="steps">
+      <li>Open Meta Business Settings and select the portfolio that owns your Facebook Page.</li>
+      <li>Go to <strong>Users → Partners</strong>. Click <strong>Add</strong>, choose <strong>Give a partner access to your assets</strong>, and enter our Business Portfolio ID.</li>
+      <li>Select your <strong>Facebook Page</strong>, grant <strong>Content</strong> access, and save.</li>
+    </ol>
     <a class="connect"
-       href="https://app.clientinvite.com/workspace/runmyads/groupstoquotes"
-       target="_blank" rel="noopener noreferrer" aria-describedby="clientinvite-note">
-      Connect your Facebook Page
+       href="https://business.facebook.com/settings/"
+       target="_blank" rel="noopener noreferrer" aria-describedby="meta-note">
+      Open Meta Business Settings
     </a>
-    <p class="note" id="clientinvite-note">Opens ClientInvite in a new tab.</p>
+    <p class="note" id="meta-note">Meta opens in a new tab. Tell our team when you’ve saved the access so we can verify it.</p>
   </main>
 </body>
 </html>
